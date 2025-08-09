@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tool;
 
-use PhpLlm\LlmChain\Chain\ToolBox\Attribute\AsTool;
+use PhpLlm\LlmChain\Chain\Toolbox\Attribute\AsTool;
 use Symfony\Component\Clock\ClockInterface;
 
 #[AsTool('clock', 'Provides the current date and time')]

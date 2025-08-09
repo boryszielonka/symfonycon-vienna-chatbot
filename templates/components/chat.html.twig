@@ -7,7 +7,7 @@
         <button id="chat-reset" class="btn btn-sm btn-outline-secondary float-end">{{ ux_icon('material-symbols:cancel') }} Reset Chat</button>
     </div>
     <div id="chat-body" class="card-body p-4 overflow-auto">
-        {% for message in this.messages %}
+        {% for message in this.messages.getMessages() %}
             {% include 'components/_message.html.twig' with { message } %}
         {% else %}
             <div id="welcome" class="text-center mt-5 py-5 bg-white rounded-5 shadow-sm w-75 mx-auto">

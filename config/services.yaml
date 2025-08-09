@@ -24,7 +24,7 @@ services:
             - '../src/Entity/'
             - '../src/Kernel.php'
 
-    PhpLlm\LlmChain\Chain\ToolBox\Tool\OpenMeteo: ~
+    PhpLlm\LlmChain\Chain\Toolbox\Tool\OpenMeteo: ~
 
 when@test:
     services:

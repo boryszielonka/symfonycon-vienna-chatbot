@@ -9,7 +9,7 @@ services:
       - 8080:80
 
   chromadb:
-    image: chromadb/chroma:latest
+    image: chromadb/chroma:0.6.0
     volumes:
       - ./chromadb:/chroma/chroma
     environment:

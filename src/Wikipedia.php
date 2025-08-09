@@ -4,10 +4,10 @@ declare(strict_types=1);
 
 namespace App;
 
-use PhpLlm\LlmChain\ChainInterface;
-use PhpLlm\LlmChain\Model\Message\Message;
-use PhpLlm\LlmChain\Model\Message\MessageBag;
-use PhpLlm\LlmChain\Model\Response\TextResponse;
+use PhpLlm\LlmChain\Chain\ChainInterface;
+use PhpLlm\LlmChain\Platform\Message\Message;
+use PhpLlm\LlmChain\Platform\Message\MessageBag;
+use PhpLlm\LlmChain\Platform\Response\TextResponse;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 final class Wikipedia
@@ -28,13 +28,13 @@ final class Wikipedia
     public function submitMessage(string $message): void
     {
         $messages = $this->loadMessages();
-        $messages[] = Message::ofUser($message);
+        $messages->add(Message::ofUser($message));
 
         $response = $this->chain->call($messages);
 
         assert($response instanceof TextResponse);
 
-        $messages[] = Message::ofAssistant($response->getContent());
+        $messages->add(Message::ofAssistant($response->getContent()));
 
         $this->saveMessages($messages);
     }
@@ -58,7 +58,6 @@ final class Wikipedia
             
             Please provide the link to the page as addition to your response.
             PROMPT;
-
 
         return new MessageBag(
             Message::forSystem($systemPrompt),
