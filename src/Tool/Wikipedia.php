@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace App\Tool;
 
 use App\Wikipedia\Client;
-use PhpLlm\LlmChain\Chain\ToolBox\Attribute\AsTool;
+use PhpLlm\LlmChain\Chain\Toolbox\Attribute\AsTool;
 
 #[AsTool('wikipedia_search', 'Search on Wikipedia for relevant articles', 'search')]
 #[AsTool('wikipedia_article', 'Load a Wikipedia article', 'article')]

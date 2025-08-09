@@ -2,7 +2,7 @@ llm_chain:
     platform:
         openai:
             api_key: '%env(OPENAI_API_KEY)%'
-    chains:
+    chain:
         default:
             model:
                 name: 'GPT'

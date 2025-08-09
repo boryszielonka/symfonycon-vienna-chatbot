@@ -8,7 +8,7 @@ use App\OpenAI\EmbeddingClient;
 use App\Program\Data\Talk;
 use App\Program\Data\Workshop;
 use Codewithkyrian\ChromaDB\Client;
-use PhpLlm\LlmChain\Chain\ToolBox\Attribute\AsTool;
+use PhpLlm\LlmChain\Chain\Toolbox\Attribute\AsTool;
 
 #[AsTool('program_search', 'Searches in program of SymfonyCon Vienna')]
 final class Retriever
